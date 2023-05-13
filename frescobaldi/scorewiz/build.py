@@ -129,6 +129,10 @@ class PartData:
         ly.dom.Identifier(self.globalName, s).after = 1
         ly.dom.LineComment(_("Music follows here."), s)
         ly.dom.BlankLine(s)
+        num = self.scoreProperties.blankStaff.value()
+        if num:
+            ly.dom.Text(r"\repeat unfold {num} {{ s1 \break }}".format(num=num), s)
+            ly.dom.BlankLine(s)
         return a
 
 
