@@ -281,11 +281,13 @@ class Banjo(TablaturePart):
     transposition = (-1, 0, 0)
     tabFormat = 'fret-number-tablature-format-banjo'
     tunings = (
-        ('banjo-open-g-tuning', lambda: _("Open G-tuning (aDGBD)")),
+        ('banjo-open-g-tuning', lambda: _("Open G-tuning (gDGBD)")),
         ('banjo-c-tuning', lambda: _("C-tuning (gCGBD)")),
         ('banjo-modal-tuning', lambda: _("Modal tuning (gDGCD)")),
         ('banjo-open-d-tuning', lambda: _("Open D-tuning (aDF#AD)")),
         ('banjo-open-dm-tuning', lambda: _("Open Dm-tuning (aDFAD)")),
+        ('banjo-double-c-tuning', lambda: _("Double C-tuning (gCGCD)")),
+        ('banjo-double-d-tuning', lambda: _("Double D-tuning (aDGDE)")),
     )
 
     def createTuningWidgets(self, layout):
