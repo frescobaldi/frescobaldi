@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Frescobaldi 4.0.7\n"
 "Report-Msgid-Bugs-To: frescobaldi@googlegroups.com\n"
-"POT-Creation-Date: 2026-11-28 01:18+0200\n"
-"PO-Revision-Date: 2026-11-28 01:24+0200\n"
+"POT-Creation-Date: 2026-12-04 17:16+0200\n"
+"PO-Revision-Date: 2026-12-04 17:17+0200\n"
 "Last-Translator: Jonatan Nyberg <84130654+NickWick13@users.noreply.github.com>\n"
 "Language-Team: dag.odenhall@gmail.com\n"
 "Language: sv\n"
@@ -6498,12 +6498,12 @@ msgid "Mar."
 msgstr "Mar."
 
 #: ../../frescobaldi/scorewiz/parts/percussion.py:82
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:460
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:462
 msgid "Upper staff:"
 msgstr "Övre notsystem:"
 
 #: ../../frescobaldi/scorewiz/parts/percussion.py:83
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:461
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:463
 msgid "Lower staff:"
 msgstr "Nedre notsystem:"
 
@@ -6583,7 +6583,7 @@ msgid "Dr."
 msgstr "Tr."
 
 #: ../../frescobaldi/scorewiz/parts/percussion.py:208
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:352
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:354
 msgid "Voices:"
 msgstr "Stämmor:"
 
@@ -6714,7 +6714,7 @@ msgid "Bj."
 msgstr "Bj."
 
 #: ../../frescobaldi/scorewiz/parts/plucked_strings.py:284
-msgid "Open G-tuning (aDGBD)"
+msgid "Open G-tuning (gDGBD)"
 msgstr "Öppen G-stämning (gDGBD)"
 
 #: ../../frescobaldi/scorewiz/parts/plucked_strings.py:285
@@ -6733,60 +6733,68 @@ msgstr "Öppen D-stämning (aDF#AD)"
 msgid "Open Dm-tuning (aDFAD)"
 msgstr "Öppen d-mollstämning (aDFAD)"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:298
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:289
+msgid "Double C-tuning (gCGCD)"
+msgstr "Dubbel C-stämning (gCGCD)"
+
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:290
+msgid "Double D-tuning (aDGDE)"
+msgstr "Dubbel D-stämning (aDGDE)"
+
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:300
 msgid "Four strings (instead of five)"
 msgstr "Fyra strängar (i stället för fem)"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:317
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:319
 msgid "Guitar"
 msgstr "Gitarr"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:321
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:323
 msgctxt "abbreviation for Guitar"
 msgid "Gt."
 msgstr "Gt."
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:326
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:328
 msgid "Guitar tuning"
 msgstr "Gitarrstämning"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:327
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:329
 msgid "Guitar seven-string tuning"
 msgstr "Stämning för sjusträngad gitarr"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:328
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:330
 msgid "Guitar drop-D tuning"
 msgstr "Drop D-stämning för gitarr"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:329
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:331
 msgid "Guitar drop-C tuning"
 msgstr "Drop C-stämning för gitarr"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:330
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:332
 msgid "Open G-tuning"
 msgstr "Öppen G-stämning"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:331
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:333
 msgid "Guitar open D tuning"
 msgstr "Öppen D-stämning för gitarr"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:332
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:334
 msgid "Guitar d-a-d-g-a-d tuning"
 msgstr "DADGAD-stämning för gitarr"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:333
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:335
 msgid "Lute tuning"
 msgstr "Lutstämning"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:334
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:336
 msgid "Guitar A-sus4 tuning"
 msgstr "Asus4-stämning för gitarr"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:353
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:355
 msgid "Include octave indication"
 msgstr "Visa oktavangivelse"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:355
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:357
 msgid ""
 "Use an octave (treble_8) clef to make transposition explicit as preferred by "
 "some style guides."
@@ -6794,72 +6802,72 @@ msgstr ""
 "Använd en oktaverande G-klav (treble_8) för att visa transponeringen "
 "uttryckligen, som vissa notskriftsregler rekommenderar."
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:374
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:376
 msgid "Acoustic guitar"
 msgstr "Akustisk gitarr"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:378
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:380
 msgctxt "abbreviation for Acoustic guitar"
 msgid "A.Gt."
 msgstr "A.gt."
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:390
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:392
 msgid "Electric guitar"
 msgstr "Elgitarr"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:394
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:396
 msgctxt "abbreviation for Electric guitar"
 msgid "E.Gt."
 msgstr "Elgt."
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:409
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:411
 msgid "Acoustic bass"
 msgstr "Akustisk bas"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:413
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:415
 msgctxt "abbreviation for Acoustic bass"
 msgid "A.Bs."
 msgstr "A.bs."
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:420
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:422
 msgid "Bass tuning"
 msgstr "Basstämning"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:421
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:423
 msgid "Four-string bass tuning"
 msgstr "Stämning för fyrsträngad bas"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:422
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:424
 msgid "Bass drop-D tuning"
 msgstr "Drop D-stämning för bas"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:423
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:425
 msgid "Five-string bass tuning"
 msgstr "Stämning för femsträngad bas"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:424
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:426
 msgid "Six-string bass tuning"
 msgstr "Stämning för sexsträngad bas"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:431
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:433
 msgid "Electric bass"
 msgstr "Elbas"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:435
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:437
 msgctxt "abbreviation for Electric bass"
 msgid "E.Bs."
 msgstr "E.bs."
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:450
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:452
 msgid "Harp"
 msgstr "Harpa"
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:454
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:456
 msgctxt "abbreviation for Harp"
 msgid "Hp."
 msgstr "Hp."
 
-#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:477
+#: ../../frescobaldi/scorewiz/parts/plucked_strings.py:479
 msgid "Plucked strings"
 msgstr "Knäppinstrument"
 
