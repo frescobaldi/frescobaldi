@@ -35,8 +35,7 @@ The following people contributed to {appname} (in alphabetical order):
 
 !Benjamin Johnson:
 : !_(Qt 6 port)_,
-   _(Score Wizard improvements)_,
-   _(Score Wizard From Current Document)_
+   _(Score Wizard improvements)_
 
 !Marnen Laibow-Koser:
 : Homebrew formula for macOS
