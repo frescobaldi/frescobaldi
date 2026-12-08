@@ -1,34 +1,29 @@
 === General Preferences ===
 
-Under *General* preferences, you can choose in which language Frescobaldi's
-user interface is translated, which user interface style you want to use, 
-and whether you want to use the built-in Tango icon set or to use the
-system-wide configured icon set.
+Under *General* preferences, you can configure the main settings for the application.
 
-Language and style take effect immediately, but the new icon set is visible
-after Frescobaldi has been restarted.
 
-Under *Session to load if Frescobaldi is started without arguments* you can 
-configure which session to load if Frescobaldi is started without a 
-filename. You can choose whether to start with one empty document, with the 
-last used session, or with a specific session. Please note that this only 
-works when you have explicitly created a session and set it to automatically 
-add files on save to it. See also {sessions}.
+== Language and Style ==
 
-Under *When saving documents*, you can choose what to do when a document is 
-saved, such as remembering the cursor position and marked lines, formatting,
-or leaving a backup copy of the document (with a `~` appended).
+*Language* allows you to change the language of Frescobaldi's user interface. You can choose the operating system default, no translation, or another language from the dropdown list.
 
-Also, you can specify a default folder in which you keep your LilyPond 
-documents.
+Under *Style*, you can choose any Qt style installed on your computer. Qt styles change the appearance of some interface components.
 
-Under *Creating new documents*, you can choose what to do when a new document
-is created. It can be left empty (the default), the current LilyPond version
-can be set to it, or you can choose any of the templates you defined.
+By default, Frescobaldi uses its own set of symbolic icons designed to work well with both light and dark themes. Uncheck "Use Symbolic Icons" if you prefer the classic colored Tango icons.
 
-Under *Experimental Features*, you can choose whether to enable features that
-are in development and are not yet considered complete.
-See {experimental}.
+
+== Sessions and Files ==
+
+In the *New document* tab, you can choose what happens when you create a new document: leave it empty (the default), insert the current LilyPond version, or use one of your custom templates.
+
+In the *Saving* tab, you can configure saving behavior, such as remembering cursor position and bookmarks, formatting the document, or keeping a backup copy (with a `~` appended to the filename). You can also set a default folder for your LilyPond files.
+
+In the *Sessions* tab, you can choose which session to load when Frescobaldi starts without a file argument: an empty document, the last used session, or a specific session. Note that automatic session restoration works only if you create a session and enable automatic file addition on save. See also {sessions}.
+
+
+== Experimental Features ==
+
+Under *Experimental Features*, you can enable features that are still under development and may be incomplete or unstable. See {experimental}.
 
 #VARS
 sessions help sessions
