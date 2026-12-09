@@ -68,7 +68,10 @@ class HistoryManager:
         self._documents.remove(doc)
 
     def setCurrentDocument(self, doc):
-        self._documents.remove(doc)
+        try:
+            self._documents.remove(doc)
+        except ValueError:
+            pass    # see issue #2280
         self._documents.append(doc)
         self._has_current = True
         # notify possible interested parties
