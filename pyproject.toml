@@ -78,6 +78,7 @@ requires = [
 requires = [
   "PyQt6==6.12.1",
   "PyQt6-Qt6==6.12.1",
+  "PyQt6-Pdf==6.140.1",
   "PyQt6-sip==13.13.1",
   "PyQt6-WebEngine==6.140.1",
   "PyQt6-WebEngine-Qt6==6.140.0"
