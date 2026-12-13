@@ -212,10 +212,13 @@ class Resolver:
         """Return the keystroke currently defined for the action."""
         collection_name, action_name = text.split(None, 1)
         import actioncollectionmanager
-        action = actioncollectionmanager.action(collection_name, action_name)
-        seq = action.shortcut()
-        key = seq.toString(QKeySequence.SequenceFormat.NativeText) or _("(no key defined)")
-        return f'<span class="shortcut">{simplemarkdown.html_escape(key)}</span>'
+        try:
+            action = actioncollectionmanager.action(collection_name, action_name)
+            seq = action.shortcut()
+            key = seq.toString(QKeySequence.SequenceFormat.NativeText) or _("(no key defined)")
+            return f'<span class="shortcut">{simplemarkdown.html_escape(key)}</span>'
+        except RuntimeError:
+            pass    # yet another weird Mac thing; see issue #2293
 
     def handle_menu(self, text):
         """Split the text on '->' in menu or action titles and translate them.
