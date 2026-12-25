@@ -15,7 +15,7 @@ dependencies = [
   "pyqt6>=6.6",
   # Separate package since PyQt 6.12. Limited to Linux because the macOS and
   # Windows bundles pin their own PyQt6 versions below.
-  "pyqt6-pdf; sys_platform == 'linux'",
+  "pyqt6-pdf",
   "pyqt6-webengine",
   "python-ly >= 0.9.5",
   "qpageview>=1.0.1"
