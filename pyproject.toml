@@ -13,6 +13,7 @@ requires-python = ">=3.10"
 # Do not add pygame dependency
 dependencies = [
   "pyqt6>=6.6",
+  "pyqt6-pdf",
   "pyqt6-webengine",
   "python-ly >= 0.9.5",
   "qpageview>=1.0.1"

@@ -12,8 +12,8 @@ This is the simplest way of installing Frescobaldi under Windows or macOS.
 
 Under Linux, your distribution probably provides a `frescobaldi` package.  If
 so, installing it is the easiest route, even though it might be out of date.
-Run `sudo apt install frescobaldi` on Debian/Ubuntu or `sudo dnf install
-frescobaldi` on Fedora.
+Run `sudo apt install frescobaldi` on Debian/Ubuntu, `sudo dnf install
+frescobaldi` on Fedora, or `sudo pacman -S frescobaldi` on Arch Linux.
 
 You can also install [Frescobaldi from Flathub](https://flathub.org/apps/org.frescobaldi.Frescobaldi) using Flatpak to get a more up-to-date application:
 
@@ -62,6 +62,10 @@ If you are on Fedora, type:
 
     sudo dnf install pipx gettext portmidi
 
+If you are on Arch Linux or a derivative such as CachyOS, type:
+
+    sudo pacman -S --needed python-pipx gettext portmidi desktop-file-utils xcb-util-cursor
+
 #### Install using `pipx`
 
 At the command line, type:
@@ -75,7 +79,7 @@ After a few moments, `pipx` will say Frescobaldi is installed.  Next, install th
 
 Now update the desktop database:
 
-    update-desktop-database ~/.local/share/
+    update-desktop-database ~/.local/share/applications/
 
  If this is your first time installing using `pipx`, type the following:
 
@@ -108,9 +112,10 @@ them from source as well.
 While not required, it is a good idea to save yourself confusion in the future
 by uninstalling other versions of Frescobaldi. For example, `sudo apt remove
 frescobaldi` if you installed via the system package on Debian/Ubuntu, `sudo dnf
-remove frescobaldi` on Fedora, or `flatpak remove org.frescobaldi.Frescobaldi`
-if you installed it via Flatpak, or `pip uninstall frescobaldi python-ly
-qpageview` if you used pip, or `pipx uninstall frescobaldi` if you used pipx.
+remove frescobaldi` on Fedora, `sudo pacman -R frescobaldi` on Arch Linux, or
+`flatpak remove org.frescobaldi.Frescobaldi` if you installed it via Flatpak, or
+`pip uninstall frescobaldi python-ly qpageview` if you used pip, or `pipx
+uninstall frescobaldi` if you used pipx.
 
 ### Getting basic requirements
 
@@ -137,6 +142,12 @@ On Fedora:
 
 ```
 sudo dnf install pipx tox git gettext portmidi
+```
+
+On Arch Linux and derivatives such as CachyOS:
+
+```
+sudo pacman -S --needed python-pipx python-tox git gettext portmidi desktop-file-utils xcb-util-cursor
 ```
 
 PyQt6 dependencies will be automatically installed from PyPI
@@ -189,6 +200,14 @@ You can see the installed packages in
 After this command, you should be able to run Frescobaldi from source by running
 `frescobaldi`.
 
+If Frescobaldi reports that the `PyQt6.QtPdf` module is not installed, add it to
+the existing installation. It is a separate package since PyQt 6.12, so
+installations made before it was listed in `pyproject.toml` may lack it:
+
+```
+pipx inject frescobaldi PyQt6-Pdf
+```
+
 ### Installing the desktop file
 
 The desktop file is what enabled you to run Frescobaldi as a normal application,
@@ -198,12 +217,16 @@ using
 ```
 cd frescobaldi
 desktop-file-install --dir ~/.local/share/applications/ --set-icon $PWD/frescobaldi/icons/org.frescobaldi.Frescobaldi.svg  linux/org.frescobaldi.Frescobaldi.desktop
-update-desktop-database ~/.local/share/
+update-desktop-database ~/.local/share/applications/
 cd ..
 ```
 
 After waiting a few seconds, you should find a Frescobaldi application on your
 system.
+
+Without the desktop file, Frescobaldi may print `Failed to register with host
+portal ... App info not found for 'org.frescobaldi.Frescobaldi'` on startup. This
+message is harmless.
 
 ### Optional: installing python-ly and qpageview as editable
 
