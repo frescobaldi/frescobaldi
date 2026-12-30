@@ -22,7 +22,7 @@ The snippets widget.
 """
 
 
-from PyQt6.QtCore import QEvent, QItemSelectionModel, QModelIndex, Qt
+from PyQt6.QtCore import QEvent, QItemSelection, QItemSelectionModel, QModelIndex, Qt
 from PyQt6.QtGui import QAction, QKeySequence
 from PyQt6.QtWidgets import (
     QApplication, QCompleter, QFileDialog, QHBoxLayout, QLineEdit,
@@ -142,6 +142,8 @@ class Widget(QWidget):
         self.treeView.setAllColumnsShowFocus(True)
         self.treeView.setModel(model.model())
         self.treeView.setCurrentIndex(QModelIndex())
+        # Intercept Ctrl+A when the tree view has focus to select all visible rows 
+        self.treeView.installEventFilter(self)
 
         # signals
         self.searchEntry.returnPressed.connect(self.slotReturnPressed)
@@ -293,6 +295,38 @@ class Widget(QWidget):
         if name:
             view = self.parent().mainwindow().currentView()
             insert.insert(name, view)
+
+    def selectAll(self):
+        """Selects all visible snippets (hidden rows are skipped)."""
+        model = self.treeView.model()
+        selection = QItemSelection()
+        for row in range(model.rowCount()):
+            if not self.treeView.isRowHidden(row, QModelIndex()):
+                left = model.index(row, 0)
+                right = model.index(row, model.columnCount() - 1)
+                selection.select(left, right)
+        self.treeView.selectionModel().select(selection,
+            QItemSelectionModel.SelectionFlag.ClearAndSelect |
+            QItemSelectionModel.SelectionFlag.Rows)
+
+    def eventFilter(self, obj, ev):
+        """Called for events sent to the tree view. Handles Ctrl+A selection."""
+        if obj is self.treeView:
+            # ShortcutOverride: only reserve the key, do no action here
+            # Needed to resolve the conflict with the SelectAll action from the editor
+            if ev.type() == QEvent.Type.ShortcutOverride and \
+                    ev.matches(QKeySequence.StandardKey.SelectAll):
+                ev.accept()
+                return True
+
+            # KeyPress: the key was pressed, perform the actual selection
+            if ev.type() == QEvent.Type.KeyPress and \
+                    ev.matches(QKeySequence.StandardKey.SelectAll):
+                ev.accept()
+                self.selectAll()
+                return True
+
+        return super().eventFilter(obj, ev)
 
     def slotImport(self):
         """Called when the user activates the import action."""
