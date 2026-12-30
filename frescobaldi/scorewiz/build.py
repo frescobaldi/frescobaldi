@@ -145,7 +145,7 @@ class PartData:
             partial_dur, partial_dots = scoreproperties.partialDurations[self.scoreProperties.pickup.currentIndex() - 1]
             num_blank -= 1
             duration_ly = ly.duration.tostring(partial_dur, partial_dots)
-            ly.dom.Text("s{duration}".format(duration=duration_ly), s)
+            ly.dom.Text(f"s{duration_ly}", s)
             ly.dom.Identifier("break", s)
             ly.dom.Newline(s)
                 
@@ -167,9 +167,7 @@ class PartData:
                 factor = duration_frac.numerator
             duration_ly = ly.duration.tostring(int(math.log2(duration)), dots, factor)
 
-            ly.dom.Text(r"\repeat unfold {num} {{ s{duration} \break }}".format(
-                num=num_blank,
-                duration=duration_ly), s)
+            ly.dom.Text(rf"\repeat unfold {num_blank} {{ s{duration_ly} \break }}", s)
 
         ly.dom.BlankLine(s)
 
