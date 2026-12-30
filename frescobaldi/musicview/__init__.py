@@ -233,6 +233,7 @@ class Actions(actioncollection.ActionCollection):
         self.music_copy_text.setIcon(icons.get('edit-copy'))
         self.music_clear.setIcon(icons.get('edit-clear'))
 
+        self.music_print.setShortcut(QKeySequence.StandardKey.Print)
         self.music_document_select.setShortcut(QKeySequence(Qt.Modifier.SHIFT | Qt.Modifier.CTRL | Qt.Key.Key_O))
         self.music_jump_to_cursor.setShortcut(QKeySequence(Qt.Modifier.CTRL | Qt.Key.Key_J))
         self.music_copy_image.setShortcut(QKeySequence(Qt.Modifier.SHIFT | Qt.Modifier.CTRL | Qt.Key.Key_C))
