@@ -101,3 +101,55 @@ url = "https://lilypond.org/"
 # _ is currently added to builtins, so ruff can't find where it's defined.
 # We may remove this line when we switch to gettext standard library (#1285).
 builtins = ["_"]
+lint.ignore = [
+  # Unwanted rules
+  "BLE001",  # catch-exception-or-base-exception
+  "F401",    # unused-import
+  "I001",    # unsorted-imports
+  "RUF012",  # mutable-class-default
+  "RUF022",  # unsorted-dunder-all
+  "RUF023",  # unsorted-dunder-slots
+  "RUF059",  # unused-unpacked-variable
+
+  # Rules to enable after fixing the warnings
+  "B006",    # mutable-parameter-default
+  "B008",    # function-call-in-parameter-default
+  "B012",    # jump-statement-in-finally
+  "B018",    # useless-expression
+  "B020",    # loop-variable-overrides-iterator
+  "B023",    # function-uses-loop-variable
+  "C400",    # unnecessary-generator-list
+  "C408",    # unnecessary-collection-call
+  "EXE001",  # non-executable-file-with-shebang
+  "FLY002",  # unnecessary-str-join
+  "FURB163", # redundant-log-base
+  "FURB167", # regex-flag-alias
+  "FURB188", # slice-to-remove-prefix-or-suffix
+  "INT002",  # str-format-in-gettext-call
+  "PERF102", # incorrect-dict-iterator
+  "PIE790",  # unnecessary-placeholder
+  "PLC0206", # dict-index-missing-items
+  "PLC3002", # unnecessary-direct-lambda-call
+  "PLE0704", # misplaced-bare-raise
+  "PLR1704", # redefined-parameter-from-local
+  "PLR1730", # if-stmt-min-max
+  "PLW0602", # global-variable-not-assigned
+  "PLW1510", # subprocess-run-without-check
+  "RET501",  # unnecessary-return-none
+  "RUF015",  # unnecessary-iterable-allocation-for-first-element
+  "RUF017",  # quadratic-list-summation
+  "RUF100",  # unused-suppression-comment
+  "S102",    # exec
+  "S110",    # try-except-pass
+  "SIM102",  # collapsible-if
+  "SIM113",  # manual-loop-counter
+  "SIM114",  # if-with-identical-branches
+  "SIM117",  # multiple-with-statements
+  "SIM118",  # in-dict-keys
+  "SIM201",  # negate-equal-op
+  "SIM210",  # if-expr-with-true-false
+  "SIM905",  # split-static-string
+  "UP012",   # unnecessary-encode-utf8
+  "UP032",   # str-format
+  "UP033",   # lru-cache-with-maxsize-none
+]
