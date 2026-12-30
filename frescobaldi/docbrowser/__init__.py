@@ -42,6 +42,7 @@ class HelpBrowser(panel.Panel):
         ac = self.actionCollection = Actions()
         actioncollectionmanager.manager(mainwindow).addActionCollection(ac)
         ac.help_lilypond_doc.triggered.connect(self.activate)
+        ac.help_lilypond_context.triggered.connect(self.contextHelp)
 
     def translateUI(self):
         self.setWindowTitle(_("Documentation Browser"))
@@ -58,6 +59,11 @@ class HelpBrowser(panel.Panel):
         super().activate()
         self.widget().webview.setFocus()
 
+    def contextHelp(self):
+        widget = self.widget()
+        if hasattr(widget, "showContextHelp"):
+            self.activate()
+            widget.showContextHelp()
 
 class Actions(actioncollection.ActionCollection):
     name = "docbrowser"
