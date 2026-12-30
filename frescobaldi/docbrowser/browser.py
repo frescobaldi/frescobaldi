@@ -115,7 +115,7 @@ class Browser(QWidget):
 
     def translateUI(self):
         try:
-            self.search.setPlaceholderText(_("Search..."))
+            self.search.setPlaceholderText(_("Search in current page..."))
         except AttributeError:
             pass # not in Qt 4.6
 
