@@ -23,6 +23,7 @@ The browser widget for the help browser.
 
 
 import os
+import re
 
 from PyQt6.QtCore import QSettings, Qt, QUrl
 from PyQt6.QtGui import QKeySequence
@@ -38,6 +39,8 @@ import lilypondinfo
 import lilydoc.manager
 import lilydoc.network
 import textformats
+
+_WORD_UNDER_CURSOR_PATTERN = re.compile(r"\\?[A-Za-z][A-Za-z\-]*")
 
 
 class Browser(QWidget):
@@ -93,6 +96,9 @@ class Browser(QWidget):
         self.showInitialPage()
         app.settingsChanged.connect(self.loadDocumentation)
         app.translateUI(self)
+
+        # Used for contextual search
+        self._pending_find_word = None
 
     def readSettings(self):
         s = QSettings()
@@ -271,6 +277,35 @@ class Browser(QWidget):
     def slotNewWindow(self, url):
         helpers.openUrl(url)
 
+    def showContextHelp(self):
+        word = self._wordUnderCursor()
+        if not word:
+            return
+
+        self._pending_find_word = word
+        self.webview.loadFinished.connect(self._findPending)
+        COMMAND_INDEX = "../notation/index-of-commands-and-concepts.html"
+        page = self.getHomePageUrl().resolved(QUrl(COMMAND_INDEX))
+        self.webview.load(page)
+
+    def _findPending(self, ok):
+        self.webview.loadFinished.disconnect(self._findPending)
+        if ok and self._pending_find_word:
+            self.search.setText(self._pending_find_word)
+            self.slotSearchChanged()  # In case the word is the same as before
+
+    def _wordUnderCursor(self):
+        """Returns the Lilypond command (\\accent) or identifier (Slur) under the cursor."""
+        view = self.parentWidget().mainwindow().currentView()
+        if view is None:
+            return None
+        cursor = view.textCursor()
+        line = cursor.block().text()
+        pos = cursor.positionInBlock()
+        for m in _WORD_UNDER_CURSOR_PATTERN.finditer(line):
+            if m.start() <= pos <= m.end():
+                return m.group(0)
+        return None
 
 class SearchEntry(QLineEdit):
     """A line edit that clears itself when ESC is pressed."""
