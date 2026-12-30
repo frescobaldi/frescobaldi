@@ -30,7 +30,7 @@ import lydocument
 import reformat
 
 
-class DefineOffset():
+class DefineOffset:
 
     def __init__(self, doc):
         self.doc = doc
