@@ -97,6 +97,12 @@ class Player:
         """Returns the current volume."""
         return self._velocity_target
 
+    def default_volume(self):
+        """Returns the default volume."""
+        if not self._song:
+            return 100
+        return self._song.velocity_max
+
     def clear(self):
         """Unloads a loaded Song."""
         if self._playing:

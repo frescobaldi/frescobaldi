@@ -51,18 +51,16 @@ class Widget(QWidget):
         self._timeSlider = QSlider(Qt.Orientation.Horizontal, tracking=False,
             singleStep=500, pageStep=5000, invertedControls=True)
         self._display = Display()
-        self._tempoTitle = QLabel("♪", alignment=Qt.AlignmentFlag.AlignCenter)
-        font = self._tempoTitle.font()
-        font.setPointSize(round(font.pointSize() * 1.4))
-        self._tempoTitle.setFont(font)
+        self._tempoTitle = QToolButton(text="♪", autoRaise=True,
+            toolButtonStyle=Qt.ToolButtonStyle.ToolButtonTextOnly)
+        self._tempoTitle.clicked.connect(self.resetTempo)
         self._tempoFactor = QSlider(Qt.Orientation.Vertical, minimum=-50, maximum=50,
             singleStep=1, pageStep=5)
-        self._volumeTitle = QLabel("◢", alignment=Qt.AlignmentFlag.AlignCenter)
+        self._volumeTitle = QToolButton(text="◢", autoRaise=True,
+            toolButtonStyle=Qt.ToolButtonStyle.ToolButtonTextOnly)
+        self._volumeTitle.clicked.connect(self.resetVolume)
         self._volumeSlider = QSlider(Qt.Orientation.Vertical, minimum=1, maximum=127,
             singleStep=1, pageStep=5)
-        font = self._volumeTitle.font()
-        font.setPointSize(round(font.pointSize() * 1.2))
-        self._volumeTitle.setFont(font)
 
         grid = QGridLayout(spacing=0)
         self.setLayout(grid)
@@ -73,9 +71,9 @@ class Widget(QWidget):
         grid.addWidget(self._timeSlider, 1, 2)
         grid.addWidget(self._display, 2, 0, 1, 3)
         grid.addWidget(self._tempoTitle, 0, 3, 1, 1)
-        grid.addWidget(self._tempoFactor, 1, 3, 2, 1)
+        grid.addWidget(self._tempoFactor, 1, 3, 2, 1, Qt.AlignmentFlag.AlignHCenter)
         grid.addWidget(self._volumeTitle, 0, 4, 1, 1)
-        grid.addWidget(self._volumeSlider, 1, 4, 2, 1)
+        grid.addWidget(self._volumeSlider, 1, 4, 2, 1, Qt.AlignmentFlag.AlignHCenter)
 
         # size policy of combo
         p = self._fileSelector.sizePolicy()
@@ -224,9 +222,13 @@ class Widget(QWidget):
                 self._timeSlider.setMaximum(self._player.total_time())
                 self._timeSlider.setValue(self._player.current_time())
 
-    def updateVolumeSlider(self, volume):
-        with qutil.signalsBlocked(self._volumeSlider):
-            self._volumeSlider.setValue(volume)
+    def resetTempo(self):
+        """Puts the tempo back to its original value."""
+        self._tempoFactor.setValue(0)
+
+    def resetVolume(self):
+        """Puts the volume back to the song's maximum velocity."""
+        self._volumeSlider.setValue(self._player.default_volume())
 
     def updateDisplayBeat(self, measnum, beat, num, den):
         if not self._timeSlider.isSliderDown():
@@ -271,7 +273,8 @@ class Widget(QWidget):
     def loadSong(self, index):
         files = midifiles.MidiFiles.instance(self._document)
         self._player.set_song(files.song(index))
-        self.updateVolumeSlider(self._player.volume())
+        with qutil.signalsBlocked(self._volumeSlider):
+            self.resetVolume()
         m, s = divmod(self._player.total_time() // 1000, 60)
         name = self._fileSelector.currentText()
         self.updateTimeSlider()
