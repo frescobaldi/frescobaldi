@@ -51,10 +51,18 @@ class Widget(QWidget):
         self._timeSlider = QSlider(Qt.Orientation.Horizontal, tracking=False,
             singleStep=500, pageStep=5000, invertedControls=True)
         self._display = Display()
+        self._tempoTitle = QLabel("♪", alignment=Qt.AlignmentFlag.AlignCenter)
+        font = self._tempoTitle.font()
+        font.setPointSize(round(font.pointSize() * 1.4))
+        self._tempoTitle.setFont(font)
         self._tempoFactor = QSlider(Qt.Orientation.Vertical, minimum=-50, maximum=50,
             singleStep=1, pageStep=5)
+        self._volumeTitle = QLabel("◢", alignment=Qt.AlignmentFlag.AlignCenter)
         self._volumeSlider = QSlider(Qt.Orientation.Vertical, minimum=1, maximum=127,
             singleStep=1, pageStep=5)
+        font = self._volumeTitle.font()
+        font.setPointSize(round(font.pointSize() * 1.2))
+        self._volumeTitle.setFont(font)
 
         grid = QGridLayout(spacing=0)
         self.setLayout(grid)
@@ -64,8 +72,10 @@ class Widget(QWidget):
         grid.addWidget(self._playButton, 1, 1)
         grid.addWidget(self._timeSlider, 1, 2)
         grid.addWidget(self._display, 2, 0, 1, 3)
-        grid.addWidget(self._tempoFactor, 0, 3, 3, 1)
-        grid.addWidget(self._volumeSlider, 0, 4, 3, 1)
+        grid.addWidget(self._tempoTitle, 0, 3, 1, 1)
+        grid.addWidget(self._tempoFactor, 1, 3, 2, 1)
+        grid.addWidget(self._volumeTitle, 0, 4, 1, 1)
+        grid.addWidget(self._volumeSlider, 1, 4, 2, 1)
 
         # size policy of combo
         p = self._fileSelector.sizePolicy()
@@ -105,7 +115,9 @@ class Widget(QWidget):
             self.loadResults(d)
 
     def translateUI(self):
+        self._tempoTitle.setToolTip(_("Tempo"))
         self._tempoFactor.setToolTip(_("Tempo"))
+        self._volumeTitle.setToolTip(_("Volume"))
         self._volumeSlider.setToolTip(_("Volume"))
 
     def slotAboutToRestart(self):
