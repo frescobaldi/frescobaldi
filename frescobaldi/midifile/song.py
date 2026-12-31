@@ -221,6 +221,14 @@ class Song:
             b.append((t.msec(midi_time), measnum, beat, num, den))
         self.music = [(t.msec(midi_time), evs)
                       for midi_time, evs in sorted(self.events.items())]
+        self.velocity_max = max(
+            (e.value
+             for _, pistes in self.music
+             for evs in pistes.values()
+             for e in evs
+             if type(e) is event.NoteEvent and e.type == event.MIDI_NOTE_ON and e.value > 0),
+            default=0,
+        )
 
     def beat(self, time):
         """Returns (time, measnum, beat, num, den) for the beat at time."""
@@ -238,4 +246,8 @@ class Song:
                     end = mid
         return self.beats[min(pos, len(self.beats) - 1)]
 
-
+    def scale_velocity(self, value, high):
+        """Scales a velocity so that the song's loudest note reaches `high`."""
+        if self.velocity_max == 0:
+            return value
+        return max(1, min(127, round(value * high / self.velocity_max)))

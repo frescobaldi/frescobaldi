@@ -53,6 +53,8 @@ class Widget(QWidget):
         self._display = Display()
         self._tempoFactor = QSlider(Qt.Orientation.Vertical, minimum=-50, maximum=50,
             singleStep=1, pageStep=5)
+        self._volumeSlider = QSlider(Qt.Orientation.Vertical, minimum=1, maximum=127,
+            singleStep=1, pageStep=5)
 
         grid = QGridLayout(spacing=0)
         self.setLayout(grid)
@@ -63,6 +65,7 @@ class Widget(QWidget):
         grid.addWidget(self._timeSlider, 1, 2)
         grid.addWidget(self._display, 2, 0, 1, 3)
         grid.addWidget(self._tempoFactor, 0, 3, 3, 1)
+        grid.addWidget(self._volumeSlider, 0, 4, 3, 1)
 
         # size policy of combo
         p = self._fileSelector.sizePolicy()
@@ -80,6 +83,7 @@ class Widget(QWidget):
         self._timeSliderTicker = QTimer(interval=200, timeout=self.updateTimeSlider)
         self._fileSelector.activated[int].connect(self.slotFileSelected)
         self._tempoFactor.valueChanged.connect(self.slotTempoChanged)
+        self._volumeSlider.valueChanged.connect(self.slotVolumeChanged)
         self._timeSlider.valueChanged.connect(self.slotTimeSliderChanged)
         self._timeSlider.sliderMoved.connect(self.slotTimeSliderMoved)
         self._player.beat.connect(self.updateDisplayBeat)
@@ -102,6 +106,7 @@ class Widget(QWidget):
 
     def translateUI(self):
         self._tempoFactor.setToolTip(_("Tempo"))
+        self._volumeSlider.setToolTip(_("Volume"))
 
     def slotAboutToRestart(self):
         self.stop()
@@ -185,6 +190,10 @@ class Widget(QWidget):
         self._player.set_tempo_factor(factor)
         self._display.setTempo(f"{int(factor * 100)}%")
 
+    def slotVolumeChanged(self, value):
+        """Called when the user drags the volume."""
+        self._player.set_volume_scaling(value)
+
     def slotTimeSliderChanged(self, value):
         self._player.seek(value)
         self._display.setTime(value)
@@ -209,6 +218,9 @@ class Widget(QWidget):
     def updateDisplayTime(self, time):
         if not self._timeSlider.isSliderDown():
             self._display.setTime(time)
+
+    def updateVolumeSlider(self, volume):
+        self._volumeSlider.setValue(volume)
 
     def slotDocumentLoaded(self, document):
         """Called when a new document is loaded.
@@ -245,6 +257,7 @@ class Widget(QWidget):
     def loadSong(self, index):
         files = midifiles.MidiFiles.instance(self._document)
         self._player.set_song(files.song(index))
+        self.updateVolumeSlider(self._player.volume())
         m, s = divmod(self._player.total_time() // 1000, 60)
         name = self._fileSelector.currentText()
         self.updateTimeSlider()
