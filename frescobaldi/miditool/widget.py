@@ -211,6 +211,10 @@ class Widget(QWidget):
                 self._timeSlider.setMaximum(self._player.total_time())
                 self._timeSlider.setValue(self._player.current_time())
 
+    def updateVolumeSlider(self, volume):
+        with qutil.signalsBlocked(self._volumeSlider):
+            self._volumeSlider.setValue(volume)
+
     def updateDisplayBeat(self, measnum, beat, num, den):
         if not self._timeSlider.isSliderDown():
             self._display.setBeat(measnum, beat, num, den)
@@ -218,9 +222,6 @@ class Widget(QWidget):
     def updateDisplayTime(self, time):
         if not self._timeSlider.isSliderDown():
             self._display.setTime(time)
-
-    def updateVolumeSlider(self, volume):
-        self._volumeSlider.setValue(volume)
 
     def slotDocumentLoaded(self, document):
         """Called when a new document is loaded.
