@@ -193,6 +193,7 @@ class Widget(QWidget):
     def slotVolumeChanged(self, value):
         """Called when the user drags the volume."""
         self._player.set_volume_scaling(value)
+        self._display.setVolume(f"{value:d}%")
 
     def slotTimeSliderChanged(self, value):
         self._player.seek(value)
@@ -291,11 +292,11 @@ class Display(QLabel):
         QLabel.__init__(self, wordWrap=True)
         self.setSizePolicy(QSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred))
         self.setStyleSheet(css.lcd_screen)
-        self._tempoTimer = QTimer(interval=1500, singleShot=True,
-            timeout=self.setTempo)
+        self._paramTimer = QTimer(interval=1500, singleShot=True,
+            timeout=self.clearParam)
         self._statusTimer = QTimer(interval=2000, singleShot=True,
             timeout=self.statusMessage)
-        self._tempo = None
+        self._param = None
         self._status = None
         self.reset()
         app.translateUI(self)
@@ -317,11 +318,22 @@ class Display(QLabel):
         self._beat = measnum, beat, num, den
         self.updateDisplay()
 
-    def setTempo(self, text=None):
-        self._tempo = text
-        if text:
-            self._tempoTimer.start()
+    def setParam(self, label, text):
+        """Shows a parameter (tempo, volume...) for a short time."""
+        self._param = (label, text)
+        self._paramTimer.start()
         self.updateDisplay()
+
+    def clearParam(self):
+        """Stops showing the parameter and returns to the time display."""
+        self._param = None
+        self.updateDisplay()
+
+    def setTempo(self, text):
+        self.setParam(_("midi lcd screen", "TEMPO"), text)
+
+    def setVolume(self, text):
+        self.setParam(_("midi lcd screen", "VOLUME"), text)
 
     def statusMessage(self, *msg):
         """Status message can be multiple arguments (1 to 4)."""
@@ -345,12 +357,13 @@ class Display(QLabel):
                     items[0], items[1], "&nbsp;", items[2]))
             elif len(items) == 4:
                 self.setText(_lcd_status_two.format(*items))
-        elif self._tempo:
+        elif self._param:
+            label, text = self._param
             self.setText(_lcd_text.format(
                 _("midi lcd screen", "TIME"),
-                _("midi lcd screen", "TEMPO"),
+                label,
                 time_spec,
-                self._tempo,
+                text,
             ))
         else:
             measnum, beat, num, den = self._beat
