@@ -26,6 +26,7 @@ import time
 import threading
 
 from . import song
+from .event import NoteEvent, MIDI_NOTE_ON
 
 
 class Player:
@@ -44,6 +45,7 @@ class Player:
         self._sync_time = 0
         self._playing = False
         self._tempo_factor = 1.0
+        self._velocity_target = 100
         self._output = None
         self._last_exception = None
 
@@ -81,6 +83,7 @@ class Player:
             self.timer_stop_playing()
         self._song = song
         self._events = make_event_list(song, time, beat)
+        self._velocity_target = song.velocity_max
         self._position = 0
         self._offset = 0
         if playing:
@@ -89,6 +92,16 @@ class Player:
     def song(self):
         """Returns the current Song."""
         return self._song
+
+    def volume(self):
+        """Returns the current volume."""
+        return self._velocity_target
+
+    def default_volume(self):
+        """Returns the default volume."""
+        if not self._song:
+            return 100
+        return self._song.velocity_max
 
     def clear(self):
         """Unloads a loaded Song."""
@@ -230,7 +243,7 @@ class Player:
         """
         if self._output:
             try:
-                self._output.midi_event(midi)
+                self._output.midi_event(self._scale_midi(midi))
             except BaseException as e:
                 self.exception_event(e)
 
@@ -354,6 +367,29 @@ class Player:
         self._playing = False
         self.stop_event()
 
+    def set_volume_scaling(self, target):
+        """Sets the velocity that the loudest note of the song is scaled to.
+
+        target: 1 to 127, from the slider.
+        """
+        assert 1 <= target <= 127
+        self._velocity_target = target
+
+    def _scale_event(self, e):
+        """Returns the event with its note-on velocity scaled.
+
+        NoteEvent is a namedtuple, so _replace() returns a new event and
+        the Song's event is never modified.
+        """
+        if (self._song and type(e) is NoteEvent
+                and e.type == MIDI_NOTE_ON and e.value > 0):
+            e = e._replace(value=self._song.scale_velocity(e.value, self._velocity_target))
+        return e
+
+    def _scale_midi(self, midi):
+        """Applies the velocity scaling to the per-track events of a time step."""
+        return {track: [self._scale_event(e) for e in evs]
+                for track, evs in midi.items()}
 
 class Event:
     """Any event (MIDI, Time and/or Beat).

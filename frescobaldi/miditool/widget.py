@@ -51,7 +51,15 @@ class Widget(QWidget):
         self._timeSlider = QSlider(Qt.Orientation.Horizontal, tracking=False,
             singleStep=500, pageStep=5000, invertedControls=True)
         self._display = Display()
+        self._tempoTitle = QToolButton(text="♪", autoRaise=True,
+            toolButtonStyle=Qt.ToolButtonStyle.ToolButtonTextOnly)
+        self._tempoTitle.clicked.connect(self.resetTempo)
         self._tempoFactor = QSlider(Qt.Orientation.Vertical, minimum=-50, maximum=50,
+            singleStep=1, pageStep=5)
+        self._volumeTitle = QToolButton(text="🕪", autoRaise=True,
+            toolButtonStyle=Qt.ToolButtonStyle.ToolButtonTextOnly)
+        self._volumeTitle.clicked.connect(self.resetVolume)
+        self._volumeSlider = QSlider(Qt.Orientation.Vertical, minimum=1, maximum=127,
             singleStep=1, pageStep=5)
 
         grid = QGridLayout(spacing=0)
@@ -62,7 +70,10 @@ class Widget(QWidget):
         grid.addWidget(self._playButton, 1, 1)
         grid.addWidget(self._timeSlider, 1, 2)
         grid.addWidget(self._display, 2, 0, 1, 3)
-        grid.addWidget(self._tempoFactor, 0, 3, 3, 1)
+        grid.addWidget(self._tempoTitle, 0, 3, 1, 1)
+        grid.addWidget(self._tempoFactor, 1, 3, 2, 1, Qt.AlignmentFlag.AlignHCenter)
+        grid.addWidget(self._volumeTitle, 0, 4, 1, 1)
+        grid.addWidget(self._volumeSlider, 1, 4, 2, 1, Qt.AlignmentFlag.AlignHCenter)
 
         # size policy of combo
         p = self._fileSelector.sizePolicy()
@@ -80,6 +91,7 @@ class Widget(QWidget):
         self._timeSliderTicker = QTimer(interval=200, timeout=self.updateTimeSlider)
         self._fileSelector.activated[int].connect(self.slotFileSelected)
         self._tempoFactor.valueChanged.connect(self.slotTempoChanged)
+        self._volumeSlider.valueChanged.connect(self.slotVolumeChanged)
         self._timeSlider.valueChanged.connect(self.slotTimeSliderChanged)
         self._timeSlider.sliderMoved.connect(self.slotTimeSliderMoved)
         self._player.beat.connect(self.updateDisplayBeat)
@@ -101,7 +113,10 @@ class Widget(QWidget):
             self.loadResults(d)
 
     def translateUI(self):
+        self._tempoTitle.setToolTip(_("Tempo"))
         self._tempoFactor.setToolTip(_("Tempo"))
+        self._volumeTitle.setToolTip(_("Volume"))
+        self._volumeSlider.setToolTip(_("Volume"))
 
     def slotAboutToRestart(self):
         self.stop()
@@ -185,6 +200,11 @@ class Widget(QWidget):
         self._player.set_tempo_factor(factor)
         self._display.setTempo(f"{int(factor * 100)}%")
 
+    def slotVolumeChanged(self, value):
+        """Called when the user drags the volume."""
+        self._player.set_volume_scaling(value)
+        self._display.setVolume(f"{value:d}%")
+
     def slotTimeSliderChanged(self, value):
         self._player.seek(value)
         self._display.setTime(value)
@@ -201,6 +221,14 @@ class Widget(QWidget):
             with qutil.signalsBlocked(self._timeSlider):
                 self._timeSlider.setMaximum(self._player.total_time())
                 self._timeSlider.setValue(self._player.current_time())
+
+    def resetTempo(self):
+        """Puts the tempo back to its original value."""
+        self._tempoFactor.setValue(0)
+
+    def resetVolume(self):
+        """Puts the volume back to the song's maximum velocity."""
+        self._volumeSlider.setValue(self._player.default_volume())
 
     def updateDisplayBeat(self, measnum, beat, num, den):
         if not self._timeSlider.isSliderDown():
@@ -245,6 +273,8 @@ class Widget(QWidget):
     def loadSong(self, index):
         files = midifiles.MidiFiles.instance(self._document)
         self._player.set_song(files.song(index))
+        with qutil.signalsBlocked(self._volumeSlider):
+            self.resetVolume()
         m, s = divmod(self._player.total_time() // 1000, 60)
         name = self._fileSelector.currentText()
         self.updateTimeSlider()
@@ -277,11 +307,11 @@ class Display(QLabel):
         QLabel.__init__(self, wordWrap=True)
         self.setSizePolicy(QSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred))
         self.setStyleSheet(css.lcd_screen)
-        self._tempoTimer = QTimer(interval=1500, singleShot=True,
-            timeout=self.setTempo)
+        self._paramTimer = QTimer(interval=1500, singleShot=True,
+            timeout=self.clearParam)
         self._statusTimer = QTimer(interval=2000, singleShot=True,
             timeout=self.statusMessage)
-        self._tempo = None
+        self._param = None
         self._status = None
         self.reset()
         app.translateUI(self)
@@ -303,11 +333,22 @@ class Display(QLabel):
         self._beat = measnum, beat, num, den
         self.updateDisplay()
 
-    def setTempo(self, text=None):
-        self._tempo = text
-        if text:
-            self._tempoTimer.start()
+    def setParam(self, label, text):
+        """Shows a parameter (tempo, volume...) for a short time."""
+        self._param = (label, text)
+        self._paramTimer.start()
         self.updateDisplay()
+
+    def clearParam(self):
+        """Stops showing the parameter and returns to the time display."""
+        self._param = None
+        self.updateDisplay()
+
+    def setTempo(self, text):
+        self.setParam(_("midi lcd screen", "TEMPO"), text)
+
+    def setVolume(self, text):
+        self.setParam(_("midi lcd screen", "VOLUME"), text)
 
     def statusMessage(self, *msg):
         """Status message can be multiple arguments (1 to 4)."""
@@ -331,12 +372,13 @@ class Display(QLabel):
                     items[0], items[1], "&nbsp;", items[2]))
             elif len(items) == 4:
                 self.setText(_lcd_status_two.format(*items))
-        elif self._tempo:
+        elif self._param:
+            label, text = self._param
             self.setText(_lcd_text.format(
                 _("midi lcd screen", "TIME"),
-                _("midi lcd screen", "TEMPO"),
+                label,
                 time_spec,
-                self._tempo,
+                text,
             ))
         else:
             measnum, beat, num, den = self._beat
