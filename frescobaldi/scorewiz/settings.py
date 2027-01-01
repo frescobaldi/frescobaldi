@@ -382,7 +382,7 @@ class LilyPondPreferences(QGroupBox):
 
     def loadSettings(self):
         language = self.window().pitchLanguage()
-        languages = list(sorted(scoreproperties.keyNames))
+        languages = sorted(scoreproperties.keyNames)
         index = languages.index(language) + 1 if language in languages else 0
         self.pitchLanguage.setCurrentIndex(index)
 
