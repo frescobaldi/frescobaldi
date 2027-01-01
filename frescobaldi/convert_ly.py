@@ -289,7 +289,7 @@ class Dialog(QDialog):
         return '<br>'.join(result)
 
 
-class FileInfo():
+class FileInfo:
     """Holds information useful for the file saving"""
     def __init__(self, filename, ext, text):
         self.filename = filename
