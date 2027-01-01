@@ -22,7 +22,7 @@ The snippets widget.
 """
 
 
-from PyQt6.QtCore import QEvent, QItemSelectionModel, QModelIndex, Qt
+from PyQt6.QtCore import QEvent, QItemSelection, QItemSelectionModel, QModelIndex, Qt
 from PyQt6.QtGui import QAction, QKeySequence
 from PyQt6.QtWidgets import (
     QApplication, QCompleter, QFileDialog, QHBoxLayout, QLineEdit,
@@ -126,6 +126,11 @@ class Widget(QWidget):
         a.setShortcut(QKeySequence(Qt.Modifier.CTRL | Qt.Key.Key_Delete))
         menu.addAction(a)
 
+        # select all action
+        a = self.selectAllAction = act(self.slotSelectAll, 'edit-select-all')
+        a.setShortcut(QKeySequence.StandardKey.SelectAll)
+        menu.addAction(a)
+
         # restore action
         a = self.restoreAction = act(self.slotRestore)
         menu.addSeparator()
@@ -142,6 +147,8 @@ class Widget(QWidget):
         self.treeView.setAllColumnsShowFocus(True)
         self.treeView.setModel(model.model())
         self.treeView.setCurrentIndex(QModelIndex())
+        # Intercept Ctrl+A when the tree view has focus to select all visible rows 
+        self.treeView.installEventFilter(self)
 
         # signals
         self.searchEntry.returnPressed.connect(self.slotReturnPressed)
@@ -198,6 +205,8 @@ class Widget(QWidget):
         self.importAction.setToolTip(_("Import snippets from a file."))
         self.exportAction.setText(_("E&xport..."))
         self.exportAction.setToolTip(_("Export snippets to a file."))
+        self.selectAllAction.setText(_("Select all..."))
+        self.selectAllAction.setToolTip(_("Select all visible snippets."))
         self.restoreAction.setText(_("Restore &Built-in Snippets..."))
         self.restoreAction.setToolTip(
             _("Restore deleted or changed built-in snippets."))
@@ -293,6 +302,38 @@ class Widget(QWidget):
         if name:
             view = self.parent().mainwindow().currentView()
             insert.insert(name, view)
+
+    def slotSelectAll(self):
+        """Selects all visible snippets (hidden rows are skipped)."""
+        model = self.treeView.model()
+        selection = QItemSelection()
+        for row in range(model.rowCount()):
+            if not self.treeView.isRowHidden(row, QModelIndex()):
+                left = model.index(row, 0)
+                right = model.index(row, model.columnCount() - 1)
+                selection.select(left, right)
+        self.treeView.selectionModel().select(selection,
+            QItemSelectionModel.SelectionFlag.ClearAndSelect |
+            QItemSelectionModel.SelectionFlag.Rows)
+
+    def eventFilter(self, obj, ev):
+        """Called for events sent to the tree view. Handles Ctrl+A selection."""
+        if obj is self.treeView:
+            # ShortcutOverride: only reserve the key, do no action here
+            # Needed to resolve the conflict with the SelectAll action from the editor
+            if ev.type() == QEvent.Type.ShortcutOverride and \
+                    ev.matches(QKeySequence.StandardKey.SelectAll):
+                ev.accept()
+                return True
+
+            # KeyPress: the key was pressed, perform the actual selection
+            if ev.type() == QEvent.Type.KeyPress and \
+                    ev.matches(QKeySequence.StandardKey.SelectAll):
+                ev.accept()
+                self.slotSelectAll()
+                return True
+
+        return super().eventFilter(obj, ev)
 
     def slotImport(self):
         """Called when the user activates the import action."""
