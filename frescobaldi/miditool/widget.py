@@ -56,7 +56,7 @@ class Widget(QWidget):
         self._tempoTitle.clicked.connect(self.resetTempo)
         self._tempoFactor = QSlider(Qt.Orientation.Vertical, minimum=-50, maximum=50,
             singleStep=1, pageStep=5)
-        self._volumeTitle = QToolButton(text="◢", autoRaise=True,
+        self._volumeTitle = QToolButton(text="🕪", autoRaise=True,
             toolButtonStyle=Qt.ToolButtonStyle.ToolButtonTextOnly)
         self._volumeTitle.clicked.connect(self.resetVolume)
         self._volumeSlider = QSlider(Qt.Orientation.Vertical, minimum=1, maximum=127,
