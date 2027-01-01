@@ -126,6 +126,11 @@ class Widget(QWidget):
         a.setShortcut(QKeySequence(Qt.Modifier.CTRL | Qt.Key.Key_Delete))
         menu.addAction(a)
 
+        # select all action
+        a = self.selectAllAction = act(self.slotSelectAll, 'edit-select-all')
+        a.setShortcut(QKeySequence.StandardKey.SelectAll)
+        menu.addAction(a)
+
         # restore action
         a = self.restoreAction = act(self.slotRestore)
         menu.addSeparator()
@@ -200,6 +205,8 @@ class Widget(QWidget):
         self.importAction.setToolTip(_("Import snippets from a file."))
         self.exportAction.setText(_("E&xport..."))
         self.exportAction.setToolTip(_("Export snippets to a file."))
+        self.selectAllAction.setText(_("Select all..."))
+        self.selectAllAction.setToolTip(_("Select all visible snippets."))
         self.restoreAction.setText(_("Restore &Built-in Snippets..."))
         self.restoreAction.setToolTip(
             _("Restore deleted or changed built-in snippets."))
@@ -296,7 +303,7 @@ class Widget(QWidget):
             view = self.parent().mainwindow().currentView()
             insert.insert(name, view)
 
-    def selectAll(self):
+    def slotSelectAll(self):
         """Selects all visible snippets (hidden rows are skipped)."""
         model = self.treeView.model()
         selection = QItemSelection()
@@ -323,7 +330,7 @@ class Widget(QWidget):
             if ev.type() == QEvent.Type.KeyPress and \
                     ev.matches(QKeySequence.StandardKey.SelectAll):
                 ev.accept()
-                self.selectAll()
+                self.slotSelectAll()
                 return True
 
         return super().eventFilter(obj, ev)
