@@ -22,8 +22,8 @@ import pytest
 
 from PyQt6.QtWidgets import QMainWindow
 
-from .. import HelpBrowser
-from ..browser import Browser
+from frescobaldi.docbrowser import HelpBrowser
+from frescobaldi.docbrowser.browser import Browser
 
 
 @pytest.fixture
