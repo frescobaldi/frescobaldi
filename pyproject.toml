@@ -63,16 +63,16 @@ requires = [
 ]
 
 [tool.briefcase.app.frescobaldi.macOS]
-# macOS may crash if PyQt>6.9
-# https://github.com/frescobaldi/frescobaldi/issues/2160
-# Qt 6.11.0 and 6.11.1 also crash on macOS 27.2 whenever a pixmap cursor
-# is set, e.g. when hovering a toolbar handle (QTBUG-147602).
+# Since PyQt6-Pdf requires macOS 14.0 or later, min_os_version 
+# has been added.
+min_os_version = "14.0"
 requires = [
-  "PyQt6==6.9.1",
-  "PyQt6-Qt6==6.9.2",
-  "PyQt6-sip==13.11.0",
-  "PyQt6-WebEngine==6.9.0",
-  "PyQt6-WebEngine-Qt6==6.9.2"
+  "PyQt6==6.12.1",
+  "PyQt6-Qt6==6.12.1",
+  "PyQt6-Pdf==6.140.1",
+  "PyQt6-sip==13.13.1",
+  "PyQt6-WebEngine==6.140.1",
+  "PyQt6-WebEngine-Qt6==6.140.0"
 ]
 
 [tool.briefcase.app.frescobaldi.windows]
