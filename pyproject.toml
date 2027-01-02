@@ -46,6 +46,16 @@ artifacts = [
   "linux/org.frescobaldi.Frescobaldi.metainfo.xml",
 ]
 
+[dependency-groups]
+dev = [
+  "pytest",
+  "pytest-qt",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["frescobaldi", "i18n"]
+qt_api = "pyqt6"
+
 [tool.briefcase]
 project_name = "frescobaldi"
 bundle = "org.frescobaldi"

@@ -25,7 +25,7 @@ from PyQt6.QtCore import QSettings
 from PyQt6.QtNetwork import QNetworkReply, QNetworkRequest
 
 import app
-import i18n
+import i18n.setup
 import networkaccessmanager
 
 
