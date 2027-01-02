@@ -63,10 +63,6 @@ requires = [
 ]
 
 [tool.briefcase.app.frescobaldi.macOS]
-# Since the issue #2160
-# https://github.com/frescobaldi/frescobaldi/issues/2160
-# and QTBUG-147602 have been fixed in Qt 6.12.1, we don't have to pin
-# the Qt version =< 6.9 anymore.
 # Since PyQt6-Pdf requires macOS 14.0 or later, min_os_version 
 # has been added.
 min_os_version = "14.0"
